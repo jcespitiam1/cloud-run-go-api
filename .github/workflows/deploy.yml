@@ -1,0 +1,18 @@
+name: Deploy to Cloud Run
+on:
+  push:
+    branches: [ main ]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: google-github-actions/auth@v2
+      with:
+        credentials_json: '${{ secrets.GCP_SA_KEY }}'
+    - uses: google-github-actions/deploy-cloudrun@v2
+      with:
+        service: cloud-run-go-api
+        region: us-central1
+        source: ./
+        flags: '--allow-unauthenticated'
